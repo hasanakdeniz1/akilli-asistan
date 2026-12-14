@@ -1,3 +1,4 @@
+
 import os
 
 import streamlit as st
@@ -17,8 +18,15 @@ st.write("Türkçe ve İngilizce konuşabilen yapay zekâ asistanı.")
 api_key = os.getenv("OPENAI_API_KEY")
 
 if not api_key:
+    try:
+        api_key = st.secrets["OPENAI_API_KEY"]
+    except Exception:
+        api_key = None
+
+if not api_key:
     st.warning(
-        "Lütfen OPENAI_API_KEY değerini .env dosyasına ekleyin."
+        "OpenAI API anahtarı bulunamadı. "
+        "Lütfen uygulamanın Secrets ayarlarını kontrol edin."
     )
     st.stop()
 
